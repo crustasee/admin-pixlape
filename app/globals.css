@@ -1,26 +1,104 @@
 @import "tailwindcss";
 
+/* ─── Design Tokens ───────────────────────────────────────────────────────── */
+@theme {
+  /* Colors */
+  --color-primary: #00ff00;
+  --color-primary-dark: #00cc00;
+  --color-primary-light: #33ff33;
+  --color-surface: #f4f4f5;
+  --color-surface-card: #ffffff;
+  --color-surface-dark: #1e1e1e;
+  --color-border: #d4d4d8;
+  --color-border-dark: #27272a;
+  --color-text-primary: #18181b;
+  --color-text-secondary: #52525b;
+  --color-text-muted: #71717a;
+  --color-black-primary: #18181b;
+  --color-black-secondary: #52525b;
+  --color-black: #09090b;
+  --color-white: #ffffff;
+
+  /* Accent status colors */
+  --color-cyber-green: #00ff00;
+  --color-cyber-amber: #f59e0b;
+  --color-cyber-red: #ef4444;
+  --color-cyber-blue: #3b82f6;
+
+  /* ------------------------- Spacing ------------------------- */
+  --spacing-1: 4px;
+  --spacing-2: 8px;
+  --spacing-4: 16px;
+  --spacing-6: 24px;
+  --spacing-8: 32px;
+
+  /* ------------------------- Border Radius ------------------------- */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+
+  /* ----------------------------- Fonts ----------------------------- */
+  --font-pixel: var(--font-pixel), "VT323", "Courier New", monospace;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", "Courier New", monospace;
+}
+
+/* ------------------------- Base Styles ------------------------- */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #d4d4d8;
+  --foreground: #18181b;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar for Terminal / Retro Feel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #e4e4e7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #a1a1aa;
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #71717a;
+}
+
+/* Pixel Card Shadow Utility */
+.pixel-shadow {
+  box-shadow: 3px 3px 0px 0px #18181b;
+}
+
+.pixel-shadow-sm {
+  box-shadow: 2px 2px 0px 0px #18181b;
+}
+
+.pixel-shadow-green {
+  box-shadow: 3px 3px 0px 0px #00cc00;
+}
+
+/* Subtle scanline effect for headers */
+.scanlines {
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.05) 50%
+  ), linear-gradient(
+    90deg,
+    rgba(255, 0, 0, 0.03),
+    rgba(0, 255, 0, 0.01),
+    rgba(0, 0, 255, 0.03)
+  );
+  background-size: 100% 3px, 6px 100%;
 }
