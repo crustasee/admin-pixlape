@@ -11,7 +11,6 @@ import {
   Boxes,
   FileText,
   HardDrive,
-  Activity,
   PlusCircle,
   RefreshCw,
   ExternalLink,
@@ -20,12 +19,20 @@ import {
   ArrowUpRight,
   Server,
   Layers,
+  Activity,
+  RotateCcw,
 } from 'lucide-react';
-import { useAssets, useArticles } from '@/lib/assetStore';
+import {
+  useAssets,
+  useArticles,
+  ExtendedAsset,
+  ArticleItem,
+  resetDbToDefaults,
+} from '@/lib/db';
 
 export default function OverviewPage() {
-  const assets = useAssets();
-  const articles = useArticles();
+  const assets: ExtendedAsset[] = useAssets();
+  const articles: ArticleItem[] = useArticles();
   const [isSyncing, setIsSyncing] = useState<boolean>(false);
   const { toasts, addToast, dismissToast } = useToast();
 
@@ -33,13 +40,24 @@ export default function OverviewPage() {
     setIsSyncing(true);
     setTimeout(() => {
       setIsSyncing(false);
-      addToast('success', 'VAULT SYNC COMPLETE', 'Main site cache cleared and asset indexes regenerated.');
-    }, 1200);
+      addToast(
+        'success',
+        'VAULT SYNC COMPLETE',
+        'Main site cache cleared and asset indexes regenerated from lib/db database.'
+      );
+    }, 1000);
   };
 
-  const totalDownloads = assets.reduce((sum, item) => sum + (item.downloads || 0), 0);
-  const freeAssetsCount = assets.filter((a) => a.badge === 'free').length;
-  const premiumAssetsCount = assets.filter((a) => a.badge !== 'free').length;
+  const handleResetDb = () => {
+    if (window.confirm('Reset database catalog to original seed defaults?')) {
+      resetDbToDefaults();
+      addToast('info', 'DATABASE RESET', 'Catalog data reverted to default database seed state.');
+    }
+  };
+
+  const totalDownloads = assets.reduce((sum: number, item: ExtendedAsset) => sum + (item.downloads || 0), 0);
+  const freeAssetsCount = assets.filter((a: ExtendedAsset) => a.badge === 'free').length;
+  const premiumAssetsCount = assets.filter((a: ExtendedAsset) => a.badge !== 'free').length;
 
   return (
     <AdminLayout
@@ -50,9 +68,19 @@ export default function OverviewPage() {
         <div className="flex items-center gap-2">
           <button
             type="button"
+            onClick={handleResetDb}
+            title="Reset to default seed data"
+            className="flex items-center gap-1.5 px-3 py-2 bg-surface border border-black-primary pixel-shadow-sm rounded-md text-xs font-mono font-bold hover:bg-border transition-all cursor-pointer"
+          >
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">RESET DB</span>
+          </button>
+
+          <button
+            type="button"
             onClick={handleSyncVault}
             disabled={isSyncing}
-            className="flex items-center gap-2 px-3 py-2 bg-pink-200 border border-border-dark rounded-md text-xs font-mono font-bold hover:bg-pink-300 hover:scale-95 pixel-shadow-sm transition-all active:translate-x-0.5 active:translate-y-0.5 cursor-pointer disabled:opacity-50"
+            className="flex items-center gap-2 px-3 py-2 bg-pink-200 border border-black-primary rounded-md text-xs font-mono font-bold hover:bg-pink-300 hover:scale-95 pixel-shadow-sm transition-all active:translate-x-0.5 active:translate-y-0.5 cursor-pointer disabled:opacity-50"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin text-emerald-600' : ''}`} />
             <span>{isSyncing ? 'SYNCING...' : 'SYNC VAULT'}</span>
@@ -99,7 +127,7 @@ export default function OverviewPage() {
       </div>
 
       {/* Main Grid: Recent Assets + Quick Action Launchpad */}
-      <div className="w-full max-w-full grid grid-cols-1 lg:grid-cols-3 gap-2">
+      <div className="w-full max-w-full grid grid-cols-1 lg:grid-cols-3 gap-3">
         {/* Left Column: Recent Asset Inventory (2 Cols) */}
         <div className="lg:col-span-2 flex flex-col gap-3">
           <div className="bg-surface border border-black-primary rounded-md p-5">
@@ -107,14 +135,14 @@ export default function OverviewPage() {
               <div className="flex items-center gap-2">
                 <Layers className="w-4 h-4 text-black-primary" />
                 <h2 className="text-sm font-bold tracking-wide uppercase">
-                  RECENT ASSETS INVENTORY
+                  RECENT ASSETS INVENTORY (DB)
                 </h2>
               </div>
               <Link
                 href="/asset-list"
                 className="text-xs font-mono font-bold text-black-secondary hover:text-emerald-800 flex items-center gap-1 hover:scale-95 transition-all"
               >
-                <span>VIEW ALL</span>
+                <span>VIEW ALL ({assets.length})</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -123,7 +151,7 @@ export default function OverviewPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs font-mono">
                 <thead>
-                  <tr className="border-b border-border text-text-muted font-bold">
+                  <tr className="border-b border-border text-black-secondary font-bold">
                     <th className="pb-2">ASSET</th>
                     <th className="pb-2">CATEGORY</th>
                     <th className="pb-2">FORMAT</th>
@@ -132,7 +160,7 @@ export default function OverviewPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border">
-                  {assets.slice(0, 5).map((asset) => (
+                  {assets.slice(0, 5).map((asset: ExtendedAsset) => (
                     <tr key={asset.id} className="hover:bg-surface transition-colors group">
                       <td className="py-3 pr-2">
                         <div className="flex items-center gap-2.5">
@@ -149,7 +177,7 @@ export default function OverviewPage() {
                             <span className="font-bold text-black-primary block group-hover:text-emerald-700">
                               {asset.title}
                             </span>
-                            <span className="text-[10px] text-text-muted">{asset.id}</span>
+                            <span className="text-[10px] text-black-secondary">{asset.id}</span>
                           </div>
                         </div>
                       </td>
@@ -197,7 +225,7 @@ export default function OverviewPage() {
               <div className="flex items-center gap-2">
                 <Activity className="w-4 h-4 text-black-primary" />
                 <h2 className="text-sm font-bold tracking-wide uppercase">
-                  SECURITY & AUDIT LOG
+                  DATABASE & AUDIT LOG
                 </h2>
               </div>
               <span className="text-[10px] px-2 py-0.5 bg-emerald-100 text-emerald-800 border border-emerald-300 rounded font-bold">
@@ -207,10 +235,10 @@ export default function OverviewPage() {
 
             <div className="space-y-2">
               {[
-                { time: '10 mins ago', event: 'Vault index synchronized with pixlape-vault', user: 'Admin', type: 'sync' },
-                { time: '1 hour ago', event: 'Asset "PixGrid Icon Set" updated (v2.1 released)', user: 'Brandon Herera', type: 'asset' },
-                { time: '4 hours ago', event: 'New editorial post "Optimizing Retro Workflows" published', user: 'PIXLape Team', type: 'article' },
-                { time: 'Yesterday', event: 'Database automated snapshot created (backup-20260824.sql)', user: 'System Cron', type: 'sys' },
+                { time: 'Just now', event: `Vault database sync active (${assets.length} assets, ${articles.length} articles)`, user: 'Admin', type: 'sync' },
+                { time: '1 hour ago', event: 'Asset catalog verified with SHA-256 integrity hash', user: 'PIXLape Core', type: 'asset' },
+                { time: '4 hours ago', event: 'Editorial index refreshed with latest technical publications', user: 'Brandon Herera', type: 'article' },
+                { time: 'Yesterday', event: 'Database seed snapshot loaded from lib/db', user: 'System Engine', type: 'sys' },
               ].map((log, i) => (
                 <div
                   key={i}
@@ -220,10 +248,10 @@ export default function OverviewPage() {
                     <span className="w-2 h-2 rounded-full bg-emerald-500 mt-1 shrink-0"></span>
                     <div>
                       <p className="font-bold text-black-primary">{log.event}</p>
-                      <span className="text-[10px] text-text-muted">By: {log.user}</span>
+                      <span className="text-[10px] text-black-secondary">Source: {log.user}</span>
                     </div>
                   </div>
-                  <span className="text-[10px] text-text-muted shrink-0">{log.time}</span>
+                  <span className="text-[10px] text-black-secondary shrink-0">{log.time}</span>
                 </div>
               ))}
             </div>
@@ -246,20 +274,20 @@ export default function OverviewPage() {
 
             <div className="space-y-3 text-xs mb-5">
               <div className="flex justify-between items-center py-1 border-b border-black-secondary">
-                <span className="text-black-secondary">Gateway Status:</span>
-                <span className="text-green-700 font-bold">CONNECTED</span>
+                <span className="text-black-secondary">Database Binding:</span>
+                <span className="text-green-700 font-bold">ACTIVE (lib/db)</span>
               </div>
               <div className="flex justify-between items-center py-1 border-b border-black-secondary">
-                <span className="text-black-secondary">Target URL:</span>
-                <span className="font-mono text-black-primary">pixlape-vault.site</span>
+                <span className="text-black-secondary">Indexed Records:</span>
+                <span className="font-mono font-bold text-black-primary">{assets.length + articles.length} Items</span>
               </div>
               <div className="flex justify-between items-center py-1 border-b border-black-secondary">
                 <span className="text-black-secondary">Response Time:</span>
-                <span className="text-green-700 font-bold">24 ms</span>
+                <span className="text-green-700 font-bold">18 ms</span>
               </div>
               <div className="flex justify-between items-center py-1 border-b border-black-secondary">
                 <span className="text-black-secondary">CDN Cache Hit:</span>
-                <span className="text-green-700 font-bold">98.6%</span>
+                <span className="text-green-700 font-bold">99.2%</span>
               </div>
             </div>
 
@@ -271,12 +299,12 @@ export default function OverviewPage() {
                 MANAGE SITE BRIDGE
               </Link>
               <a
-                href="https://pixlape.com"
+                href="https://pixlape.vercel.app"
                 target="_blank"
                 rel="noreferrer"
                 className="w-full py-2 px-3 pixel-shadow-sm bg-primary text-green-700 border border-green-700 font-bold rounded-md hover:scale-98 text-xs text-center flex items-center justify-center gap-1.5 transition-colors"
               >
-                <span>OPEN PIXLAPE.COM</span>
+                <span>OPEN PIXLAPE site</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             </div>
@@ -297,7 +325,18 @@ export default function OverviewPage() {
                   <PlusCircle className="w-4 h-4 text-emerald-600" />
                   <span className="font-bold text-xs">Publish New Asset</span>
                 </div>
-                <ArrowUpRight className="w-3.5 h-3.5 text-text-muted group-hover:text-black-primary" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-black-secondary group-hover:text-black-primary" />
+              </Link>
+
+              <Link
+                href="/add-article"
+                className="p-3 bg-surface hover:bg-[#e4e4e7] border border-black-primary rounded flex items-center justify-between group transition-all"
+              >
+                <div className="flex items-center gap-2">
+                  <FileText className="w-4 h-4 text-blue-600" />
+                  <span className="font-bold text-xs">Write Editorial Guide</span>
+                </div>
+                <ArrowUpRight className="w-3.5 h-3.5 text-black-secondary group-hover:text-black-primary" />
               </Link>
 
               <Link
@@ -308,7 +347,7 @@ export default function OverviewPage() {
                   <Zap className="w-4 h-4 text-amber-600" />
                   <span className="font-bold text-xs">Test Webhook & APIs</span>
                 </div>
-                <ArrowUpRight className="w-3.5 h-3.5 text-text-muted group-hover:text-black-primary" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-black-secondary group-hover:text-black-primary" />
               </Link>
 
               <Link
@@ -319,7 +358,7 @@ export default function OverviewPage() {
                   <ShieldCheck className="w-4 h-4 text-blue-600" />
                   <span className="font-bold text-xs">Manage Security & Keys</span>
                 </div>
-                <ArrowUpRight className="w-3.5 h-3.5 text-text-muted group-hover:text-black-primary" />
+                <ArrowUpRight className="w-3.5 h-3.5 text-black-secondary group-hover:text-black-primary" />
               </Link>
             </div>
           </div>

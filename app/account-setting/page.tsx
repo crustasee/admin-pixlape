@@ -12,15 +12,34 @@ import {
   Check,
   RefreshCw,
 } from 'lucide-react';
-import { TEAM_MEMBERS } from '@/data/adminaccount';
+import { useTeam, TeamMember } from '@/lib/db';
 
 export default function AccountSettingPage() {
+  const teamMembers: TeamMember[] = useTeam();
   const [apiKey, setApiKey] = useState('pxl_live_894f29a0e1c243bb89c1');
   const [copied, setCopied] = useState(false);
   const [activeTab, setActiveTab] = useState<'profile' | 'team' | 'security'>('profile');
   const { toasts, addToast, dismissToast } = useToast();
 
-  const adminUser = TEAM_MEMBERS[0];
+  const adminUser: TeamMember = teamMembers[0] || {
+    id: 'brandon-herera',
+    name: 'Brandon Herera',
+    role: 'DEVELOPER + ART DIRECTION',
+    avatar: '/img/Icontemp1.svg',
+    bio: 'Developer and art director for the PIXLape project since 1999.',
+    experienceYears: 12,
+    joinedYear: 1999,
+    skills: ['C++', 'Next.js', 'Pixel Art', 'WebGL', 'UI/UX Architecture'],
+    resume: {
+      education: 'B.S. Computer Science & Visual Arts',
+      specialty: 'Retro Graphics & Vault Engine Architecture',
+      projectsCount: 24,
+      highlights: [],
+    },
+    socials: {
+      email: 'brandon@pixlape.com',
+    },
+  };
 
   const handleCopyKey = () => {
     navigator.clipboard?.writeText(apiKey);
@@ -38,7 +57,7 @@ export default function AccountSettingPage() {
   return (
     <AdminLayout
       title="ADMIN ACCOUNT & SECURITY SETTINGS"
-      subtitle="Manage vault administrator credentials, permissions, API access keys, and team roles."
+      subtitle="Manage vault administrator credentials, permissions, API access keys, and team roles from lib/db."
       breadcrumbs={[{ label: 'ACCOUNT SETTING' }]}
     >
       <Toast toasts={toasts} onDismiss={dismissToast} />
@@ -65,7 +84,7 @@ export default function AccountSettingPage() {
                 </span>
               </div>
               <p className="text-xs text-black-secondary mt-0.5">{adminUser.role}</p>
-              <span className="text-[10px] text-text-muted font-mono">
+              <span className="text-[10px] text-black-secondary font-mono">
                 Member since {adminUser.joinedYear} • {adminUser.experienceYears} Years Exp
               </span>
             </div>
@@ -112,7 +131,7 @@ export default function AccountSettingPage() {
                 : 'text-black-secondary hover:bg-surface'
             }`}
           >
-            TEAM DIRECTORY
+            TEAM DIRECTORY ({teamMembers.length})
           </button>
         </div>
 
@@ -128,9 +147,9 @@ export default function AccountSettingPage() {
               </p>
 
               <div className="mt-2">
-                <span className="font-bold text-text-muted block mb-1">TECHNICAL SKILLS</span>
+                <span className="font-bold text-black-secondary block mb-1">TECHNICAL SKILLS</span>
                 <div className="flex flex-wrap gap-1.5">
-                  {adminUser.skills.map((s) => (
+                  {adminUser.skills.map((s: string) => (
                     <span
                       key={s}
                       className="px-2 py-0.5 bg-white border border-black-primary rounded text-[11px] font-bold"
@@ -148,17 +167,17 @@ export default function AccountSettingPage() {
               </h4>
               <div className="space-y-2">
                 <div className="p-2.5 bg-surface rounded border border-border flex justify-between items-center">
-                  <span className="text-text-muted">Email:</span>
-                  <span className="font-bold text-black-primary">{adminUser.socials.email}</span>
+                  <span className="text-black-secondary">Email:</span>
+                  <span className="font-bold text-black-primary">{adminUser.socials?.email || 'brandon@pixlape.com'}</span>
                 </div>
                 <div className="p-2.5 bg-surface rounded border border-border flex justify-between items-center">
-                  <span className="text-text-muted">Education:</span>
-                  <span className="font-bold text-black-primary">{adminUser.resume.education}</span>
+                  <span className="text-black-secondary">Education:</span>
+                  <span className="font-bold text-black-primary">{adminUser.resume?.education}</span>
                 </div>
                 <div className="p-2.5 bg-surface rounded border border-border flex justify-between items-center">
-                  <span className="text-text-muted">Projects Managed:</span>
+                  <span className="text-black-secondary">Projects Managed:</span>
                   <span className="font-bold text-black-primary">
-                    {adminUser.resume.projectsCount} Vault Releases
+                    {adminUser.resume?.projectsCount} Vault Releases
                   </span>
                 </div>
               </div>
@@ -214,7 +233,7 @@ export default function AccountSettingPage() {
         {/* Tab 3: Team Directory */}
         {activeTab === 'team' && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {TEAM_MEMBERS.map((member) => (
+            {teamMembers.map((member: TeamMember) => (
               <div
                 key={member.id}
                 className="p-4 bg-surface border border-black-primary rounded flex items-start gap-3"

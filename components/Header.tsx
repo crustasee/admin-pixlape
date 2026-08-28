@@ -52,7 +52,7 @@ export default function Header() {
           href="https://pixlape.com"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-1.5 px-3 py-1 bg-border hover:scale-98 text-black-primary border border-black-primary rounded-md text-xs font-mono font-mono transition-all"
+          className="flex items-center gap-1.5 px-3 py-1 bg-border hover:scale-98 text-black-primary border border-black-primary rounded-md text-xs font-mono transition-all"
           title="Visit Main Pixlape Vault Site"
         >
           <span className="hidden sm:inline">PIXLAPE.COM</span>

@@ -8,7 +8,7 @@ import AdminLayout from '@/components/AdminLayout';
 import SubmitButton from '@/components/SubmitButton';
 import Toast from '@/components/Toast';
 import { useToast } from '@/hooks/useToast';
-import { addArticleToStore } from '@/lib/assetStore';
+import { addArticleToStore } from '@/lib/db';
 import {
   ArrowLeft,
   User,
@@ -108,13 +108,28 @@ export default function AddArticlePage() {
             className="bg-surface border border-black-primary rounded-md p-6 flex flex-col gap-4 font-mono"
           >
             <div className="flex items-center justify-between border-b border-black-secondary pb-3">
-              <span className="text-lg font-bold uppercase tracking-wide text-black-secondary flex items-center gap-1.5">
+              <span className="text-md font-bold uppercase tracking-wide text-black-secondary flex items-center gap-1.5">
                 ++ ARTICLE EDITORIAL SPECIFICATION ++
               </span>
               <span className="text-xs px-2 py-0.5 bg-border text-black-secondary font-bold rounded-md">
                 DRAFT
               </span>
             </div>
+
+            {/* BANNER IMAGE url/patch */}
+              <div className="flex flex-col border-black-secondary">
+              <label htmlFor="image" className="font-bold text-xs text-black-primary">BANNER IMAGE <span className="text-rose-600">*</span></label>
+              </div>
+              <input
+                type="text"
+                id="image"
+                name="image"
+                required
+                value={image}
+                onChange={(e) => setImage(e.target.value)}
+                placeholder="e.g. /img/banner.jpg"
+                className="border border-black-primary p-2 rounded bg-white text-xs font-mono focus:outline-none transition-colors"
+              />
 
             {/* Title */}
             <div className="flex flex-col gap-1.5">
@@ -129,7 +144,7 @@ export default function AddArticlePage() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="e.g. Modern High-Performance Asset Distribution Architectures"
-                className="border border-black-primary p-2.5 rounded bg-white text-xs font-mono focus:outline-none transition-colors"
+                className="border border-black-primary p-2 rounded bg-white text-xs font-mono focus:outline-none transition-colors"
               />
             </div>
 
@@ -145,7 +160,7 @@ export default function AddArticlePage() {
                 value={subtitle}
                 onChange={(e) => setSubtitle(e.target.value)}
                 placeholder="e.g. Deep dive into lossless compression pipelines and edge caching"
-                className="border border-black-primary p-2.5 rounded bg-white text-xs font-mono focus:outline-none transition-colors"
+                className="border border-black-primary p-2 rounded bg-white text-xs font-mono focus:outline-none transition-colors"
               />
             </div>
 
@@ -160,7 +175,7 @@ export default function AddArticlePage() {
                   name="category"
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="border border-black-primary p-2.5 rounded bg-white text-xs font-mono font-bold cursor-pointer"
+                  className="border border-black-primary p-2 rounded bg-white text-xs font-mono font-bold cursor-pointer"
                 >
                   {CATEGORIES.map((c) => (
                     <option key={c} value={c}>
@@ -181,7 +196,7 @@ export default function AddArticlePage() {
                   value={readTime}
                   onChange={(e) => setReadTime(e.target.value)}
                   placeholder="e.g. 5 MIN READ"
-                  className="border border-black-primary p-2.5 rounded bg-white text-xs font-mono font-bold focus:outline-none"
+                  className="border border-black-primary p-2 rounded bg-white text-xs font-mono font-bold focus:outline-none"
                 />
               </div>
             </div>
@@ -199,7 +214,7 @@ export default function AddArticlePage() {
                   value={author}
                   onChange={(e) => setAuthor(e.target.value)}
                   placeholder="Brandon Herera"
-                  className="border border-black-primary p-2.5 rounded bg-white text-xs font-mono font-bold focus:outline-none"
+                  className="border border-black-primary p-2 rounded bg-white text-xs font-mono font-bold focus:outline-none"
                 />
               </div>
 
@@ -212,7 +227,7 @@ export default function AddArticlePage() {
                   name="image"
                   value={image}
                   onChange={(e) => setImage(e.target.value)}
-                  className="border border-black-primary p-2.5 rounded bg-white text-xs font-mono font-bold cursor-pointer"
+                  className="border border-black-primary p-2 rounded bg-white text-xs font-mono font-bold cursor-pointer"
                 >
                   {ARTICLE_IMAGES.map((img) => (
                     <option key={img.path} value={img.path}>
@@ -236,7 +251,7 @@ export default function AddArticlePage() {
                 value={excerpt}
                 onChange={(e) => setExcerpt(e.target.value)}
                 placeholder="Write an informative overview of the technical document or tutorial..."
-                className="border border-black-primary p-2.5 rounded bg-white text-xs font-mono focus:outline-none transition-colors"
+                className="border border-black-primary p-2 rounded bg-white text-xs font-mono focus:outline-none transition-colors"
               />
             </div>
 
@@ -260,7 +275,7 @@ export default function AddArticlePage() {
               <span className="text-xs text-black-secondary font-mono">
                 * Published articles immediately syndicate to PIXLApe Vault feed
               </span>
-              <SubmitButton label="PUBLISH ARTICLE" loadingLabel="PUBLISHING..." />
+              <SubmitButton label="PUBLISH" loadingLabel="PUBLISHING..." />
             </div>
           </form>
         </div>

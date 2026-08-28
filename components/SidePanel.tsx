@@ -13,7 +13,8 @@ import {
   ShieldCheck,
   Activity,
 } from 'lucide-react';
-import { useAssets, useArticles } from '@/lib/assetStore';
+import { useAssets, useArticles } from '@/lib/db';
+
 
 export interface MenuItem {
   name: string;
