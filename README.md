@@ -29,6 +29,18 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
+## Deploy on Cloudflare Workers
+
+This project uses [OpenNext for Cloudflare](https://opennext.js.org/cloudflare) to run Next.js on Cloudflare Workers.
+
+1. Authenticate Wrangler with `npx wrangler login`.
+2. Add production secrets in the Cloudflare dashboard or with `npx wrangler secret put NAME`.
+3. Configure the environment variables used by the app, including `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `DATABASE_URL`, `NEXT_PUBLIC_TRAKTEER_URL`, and `NEXT_PUBLIC_SAWERIA_URL` where applicable.
+4. Preview the production build locally with `npm run cf:preview`.
+5. Build and deploy with `npm run cf:deploy`.
+
+The Worker entry point and static asset binding are defined in `wrangler.jsonc`. Do not commit `.env` files or production secrets.
+
 ## Deploy on Vercel
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
