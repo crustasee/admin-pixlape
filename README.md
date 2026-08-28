@@ -33,6 +33,13 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 This project uses [OpenNext for Cloudflare](https://opennext.js.org/cloudflare) to run Next.js on Cloudflare Workers.
 
+For a Cloudflare build configuration, use these commands:
+
+- Build command: `npm run cf:build`
+- Deploy command: `npx wrangler deploy`
+
+Do not use `npm run build` as the Cloudflare build command. That command only creates the Next.js `.next` output; OpenNext must run afterward to create the Worker bundle in `.open-next`.
+
 1. Authenticate Wrangler with `npx wrangler login`.
 2. Add production secrets in the Cloudflare dashboard or with `npx wrangler secret put NAME`.
 3. Configure the environment variables used by the app, including `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `DATABASE_URL`, `NEXT_PUBLIC_TRAKTEER_URL`, and `NEXT_PUBLIC_SAWERIA_URL` where applicable.
