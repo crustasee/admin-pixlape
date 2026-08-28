@@ -10,6 +10,7 @@
     "cf:build": "opennextjs-cloudflare build",
     "cf:preview": "opennextjs-cloudflare build && wrangler dev",
     "cf:deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "db:generate": "drizzle-kit generate",
     "start": "next start",
     "lint": "eslint"
   },
@@ -20,7 +21,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "dotenv": "^17.4.2",
-    "drizzle-orm": "^1.0.0-rc.4",
+    "drizzle-orm": "^1.0.0-rc.5-ab785fc",
     "jsonwebtoken": "^9.0.3",
     "lucide-react": "^1.34.0",
     "next": "16.3.3",
@@ -39,7 +40,7 @@
     "@types/pg": "^8.23.1",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "drizzle-kit": "^1.0.0-rc.4",
+    "drizzle-kit": "^1.0.0-rc.5-ab785fc",
     "eslint": "^9",
     "eslint-config-next": "16.3.3",
     "tailwindcss": "^4",
@@ -49,8 +50,8 @@
   },
   "allowScripts": {
     "unrs-resolver@1.12.2": true,
-    "esbuild@0.25.4": true,
-    "esbuild@0.28.1": true,
-    "workerd@1.20260828.1": true
+    "workerd@1.20260828.1": true,
+    "esbuild@0.25.12": true,
+    "esbuild@0.28.2": true
   }
 }

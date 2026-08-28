@@ -50,6 +50,15 @@ Alternatively, use `npm run deploy` as the single deploy command if the Cloudfla
 
 The Worker entry point and static asset binding are defined in `wrangler.jsonc`. Do not commit `.env` files or production secrets.
 
+## Database Schema
+
+The D1 schema is defined in `lib/db/schema.ts` and its initial migration is generated under `drizzle/`.
+
+1. Generate a new migration after changing the schema with `npm run db:generate`.
+2. Apply the generated SQL to the remote D1 database with `npx wrangler d1 execute my-asset-db --remote --file=./drizzle/<migration>/migration.sql`.
+
+The nested arrays and objects used by the application are stored as JSON strings in SQLite text columns (`categories`, `requirements`, `features`, `specs`, `sections`, `quote`, `checklist`, `code_snippet`, `conclusion`, `skills`, `resume`, and `socials`).
+
 ## Deploy on Vercel
 
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
