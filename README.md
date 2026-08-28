@@ -33,18 +33,20 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 
 This project uses [OpenNext for Cloudflare](https://opennext.js.org/cloudflare) to run Next.js on Cloudflare Workers.
 
-For a Cloudflare Workers Builds configuration, use these commands:
+For a Cloudflare Workers Builds configuration, set the commands exactly as follows:
 
-- Build command: leave empty, or use `npm run cf:build`
-- Deploy command: `npm run deploy`
+- Build command: `npm run cf:build`
+- Deploy command: `npx wrangler deploy`
 
-Do not use `npm run build` as the only Cloudflare build command. That command only creates the Next.js `.next` output; OpenNext must run afterward to create the Worker bundle in `.open-next`. The `deploy` script always builds OpenNext before deploying, so it is safe even when the separate Cloudflare build step is empty.
+Do not use `npm run build` as the Cloudflare build command. That command only creates the Next.js `.next` output; OpenNext must run afterward to create the Worker bundle in `.open-next`.
+
+Alternatively, use `npm run deploy` as the single deploy command if the Cloudflare build command is disabled. Do not combine `npm run deploy` with a separate `npm run cf:build` unless an extra build is acceptable.
 
 1. Authenticate Wrangler with `npx wrangler login`.
 2. Add production secrets in the Cloudflare dashboard or with `npx wrangler secret put NAME`.
 3. Configure the environment variables used by the app, including `NEXTAUTH_SECRET`, `NEXTAUTH_URL`, `DATABASE_URL`, `NEXT_PUBLIC_TRAKTEER_URL`, and `NEXT_PUBLIC_SAWERIA_URL` where applicable.
 4. Preview the production build locally with `npm run cf:preview`.
-5. Build and deploy with `npm run deploy`.
+5. Build and deploy with `npm run deploy`, or let Workers Builds run the configured build and deploy commands above.
 
 The Worker entry point and static asset binding are defined in `wrangler.jsonc`. Do not commit `.env` files or production secrets.
 
